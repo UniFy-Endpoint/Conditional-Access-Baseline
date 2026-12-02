@@ -26,6 +26,22 @@ Mark a user as registration complete only when all applicable checks below are t
 
 Do not enable or include the user in `CA203` until the required method for that policy is present and tested. When moving `CA203` from Passwordless MFA to Phishing-resistant MFA, validate the stronger method first.
 
+## CA005 Prerequisites: Device Setting and Windows Hello / Platform SSO Setup
+
+Check these before enabling `CA005`:
+
+| Check | Why |
+| :--- | :--- |
+| Entra admin center > Devices > Device settings: **Require Multifactor Authentication to register or join devices with Microsoft Entra** is set to **No** | `CA005` uses the `Register or join devices` user action. Microsoft documents that this tenant setting must be **No**, otherwise the policy is not enforced correctly. |
+| Temporary Access Pass is enabled for the users in scope | `CA005` accepts a TAP as the bootstrap method for users who have no usable MFA method yet. |
+| Users have an accepted method before they set up Windows Hello for Business or macOS Platform SSO | Since **6 July 2026** Microsoft also applies `Register security information` policies while a user sets up Windows Hello for Business or macOS Platform SSO. The user must satisfy the `CA005` strength at that moment. |
+
+Methods accepted by the `Temp Access Pass - Strength` authentication strength: Temporary Access Pass (one-time and multi-use), password + Microsoft Authenticator push, device-based push (Authenticator passwordless), FIDO2 security key or passkey, Windows Hello for Business, and certificate-based authentication (multifactor).
+
+Not accepted: password + SMS, voice, software OATH code or hardware OATH token. A user whose only MFA method is one of these cannot finish Windows Hello for Business or Platform SSO setup, or add a new method, until an accepted method exists. Issue a short-lived TAP (Operational Steps, step 2) or have the user register Authenticator first. This keeps registration protected by the same standard for everyone; the baseline deliberately does not add the weaker methods to the strength.
+
+Plan Autopilot and new-device rollouts around this: check the registered methods of the users in the wave, and issue a TAP to users without an accepted method before the device is handed over.
+
 ## Operational Steps
 
 1. Create or confirm the user account and licensing.
@@ -111,6 +127,7 @@ Keep `CA203` in report-only or scoped pilot mode until the workbook shows the ta
 | Error `53003` | A Conditional Access policy blocked token issuance | Open the sign-in event and identify the blocking policy on the Conditional Access tab |
 | Error `53010` or registration interruption | Registration action is blocked or cannot satisfy required controls | Run What If with `Register security information`; verify CA005 and authentication strength configuration |
 | No useful sign-in log appears | Attempt may not have reached Entra sign-in logging, or the wrong log category/time range is selected | Expand time range, check interactive and non-interactive logs, and verify browser/network path |
+| Windows Hello for Business or macOS Platform SSO setup is blocked (since 6 July 2026) | The user has only SMS, voice or OATH MFA, which the `CA005` strength does not accept | Issue a short-lived TAP or have the user register Authenticator, then retry the setup |
 | User can register but later cannot sign in | Registered method does not satisfy `CA203` | Compare the user's method with the allowed combinations in the target authentication strength |
 
 ## Completion Record

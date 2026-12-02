@@ -98,7 +98,7 @@
       "Type": "Group"
     },
     {
-      "DisplayName": "CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect-EXCL",
+      "DisplayName": "CA212-USR-O365-Win-Browser-BYOD-AppEnfRestrict-EXCL",
       "Id": "236772fa-5f88-4345-8de1-e6b2b6cc0c8b",
       "Type": "Group"
     },
@@ -108,13 +108,18 @@
       "Type": "Group"
     },
     {
-      "DisplayName": "CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr-EXCL",
+      "DisplayName": "CA215-USR-O365-macOS-Browser-BYOD-AppEnfRestrict-EXCL",
       "Id": "6f0d26b1-8c5d-4c4a-9a77-5b3e2f8416d9",
       "Type": "Group"
     },
     {
-      "DisplayName": "CA216-USR-M365-WinMac-Desktop-AnyLoc-ReqTokenProt-EXCL",
+      "DisplayName": "CA216-USR-M365-Win-Desktop-AnyLoc-ReqTokenProt-EXCL",
       "Id": "fb64ed78-b96f-4cc8-9eaf-6f1999c2c80b",
+      "Type": "Group"
+    },
+    {
+      "DisplayName": "CA218-USR-M365-macOS-Desktop-AnyLoc-ReqTokenProt-EXCL",
+      "Id": "c3d22837-fb76-4a62-8afb-122a9509796d",
       "Type": "Group"
     },
     {
@@ -128,6 +133,11 @@
       "Type": "Group"
     },
     {
+      "DisplayName": "CA402-SVC-DirSync-AllApps-AnyOS-AnyCli-UntrustLoc-Block-EXCL",
+      "Id": "689d2b27-71cf-4f61-9e77-b3d5493ab570",
+      "Type": "Group"
+    },
+    {
       "DisplayName": "CA302-GST-AllowedApps-AnyOS-ModernCli-AnyLoc-Block-EXCL",
       "Id": "d09b644e-696a-4e92-affa-29dd0afdf9d1",
       "Type": "Group"
@@ -138,12 +148,12 @@
       "Type": "Group"
     },
     {
-      "DisplayName": "CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr-EXCL",
+      "DisplayName": "CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestrict-EXCL",
       "Id": "5e930f19-7ed3-404d-8381-9ebbdc74bcac",
       "Type": "Group"
     },
     {
-      "DisplayName": "CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqPhishResMFA-EXCL",
+      "DisplayName": "CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqMFA-EXCL",
       "Id": "16443a68-7c9a-4880-8018-9712da9cdfe9",
       "Type": "Group"
     },
@@ -337,6 +347,38 @@
       "Id": "%GsaPrivateAccessAppId%",
       "PolicyReferenceId": "%GsaPrivateAccessAppId%",
       "ReferenceKind": "ObjectId",
+      "Type": "ServicePrincipal"
+    },
+    {
+      "DisplayName": "Device Registration Service",
+      "Id": null,
+      "AppId": "01cb2876-7ebd-4aa4-9cc9-d28bd4d359a9",
+      "PolicyReferenceId": "01cb2876-7ebd-4aa4-9cc9-d28bd4d359a9",
+      "ReferenceKind": "AppId",
+      "Type": "ServicePrincipal"
+    },
+    {
+      "DisplayName": "Edge Sync",
+      "Id": null,
+      "AppId": "a4f2693f-129c-4b96-982b-2c364b8314d7",
+      "PolicyReferenceId": "a4f2693f-129c-4b96-982b-2c364b8314d7",
+      "ReferenceKind": "AppId",
+      "Type": "ServicePrincipal"
+    },
+    {
+      "DisplayName": "Azure Virtual Desktop",
+      "Id": null,
+      "AppId": "9cdead84-a844-4324-93f2-b2e6bb768d07",
+      "PolicyReferenceId": "9cdead84-a844-4324-93f2-b2e6bb768d07",
+      "ReferenceKind": "AppId",
+      "Type": "ServicePrincipal"
+    },
+    {
+      "DisplayName": "Windows 365",
+      "Id": null,
+      "AppId": "0af06dc6-e4b5-4f28-818e-e78e62d137a5",
+      "PolicyReferenceId": "0af06dc6-e4b5-4f28-818e-e78e62d137a5",
+      "ReferenceKind": "AppId",
       "Type": "ServicePrincipal"
     },
     {

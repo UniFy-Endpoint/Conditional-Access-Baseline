@@ -5,7 +5,7 @@
   "createdDateTime": "%CreatedDateTime%",
   "createdByAppId": "14d82eec-204b-4c2f-b7e8-296a70dab67e",
   "organizationId": "%OrganizationId%",
-  "description": "Privileged Role Service Provider Admins: dedicated administrator accounts of the service provider (MSP) that manage the tenant, for example two Global Administrator accounts. Excluded only from CA106 (managed device) and CA216 (token protection). Named accounts only, with owner and quarterly review.",
+  "description": "Privileged Role Service Provider Admins: dedicated administrator accounts of the service provider (MSP) that manage the tenant, for example two Global Administrator accounts. Excluded only from CA106 (managed device) and CA216/CA218 (token protection). Named accounts only, with owner and quarterly review.",
   "displayName": "CA000-GLB-ADM-ServiceProvider-Admins-EXCL",
   "expirationDateTime": null,
   "groupTypes": [],

@@ -73,8 +73,8 @@ $script:PreviousDisplayNames = @{
     'CA000-GLB-BGA-EmergencyAccess-Admins-EXCL' = @('CA000-GLB-BGA-EmergencyAccess-EXCL')
     'CA301-GST-AllApps-AnyOS-AnyCli-AnyLoc-ReqMFA' = @('CA401-GST-AllApps-AnyOS-AnyCli-AnyLoc-ReqMFA')
     'CA301-GST-AllApps-AnyOS-AnyCli-AnyLoc-ReqMFA-EXCL' = @('CA401-GST-AllApps-AnyOS-AnyCli-AnyLoc-ReqMFA-EXCL')
-    'CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr' = @('CA405-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr')
-    'CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr-EXCL' = @('CA405-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr-EXCL')
+    'CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestrict' = @('CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr', 'CA405-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr')
+    'CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestrict-EXCL' = @('CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr-EXCL', 'CA405-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr-EXCL')
     'CA209-USR-AllApps-iOS-AnyCli-AnyLoc-ReqCompliant'      = @('CA209-USR-AllApps-iOSAndroid-AnyCli-AnyLoc-ReqCompliant', 'CA209-USR-AllApps-Mobile-AnyCli-AnyLoc-ReqCompliant')
     'CA209-USR-AllApps-iOS-AnyCli-AnyLoc-ReqCompliant-EXCL' = @('CA209-USR-AllApps-iOSAndroid-AnyCli-AnyLoc-ReqCompliant-EXCL', 'CA209-USR-AllApps-Mobile-AnyCli-AnyLoc-ReqCompliant-EXCL')
     'CA213-USR-AllApps-Android-AnyCli-BYOD-ReqAppProtect'      = @('CA213-USR-AllApps-iOSAndroid-AnyCli-BYOD-ReqAppProtect', 'CA213-USR-AllApps-Mobile-AnyCli-BYOD-ReqAppProtect', 'CA213-USR-AllApps-Android-AnyCli-BYOD-ReqAppProtect-AppCtrl')
@@ -87,8 +87,8 @@ $script:PreviousDisplayNames = @{
     'CA219-USR-O365-AnyOS-Browser-BYOD-AppCtrl-BlockDownloads-EXCL' = @('CA219-USR-O365-AnyOS-Browser-BYOD-AppCtrl-BlockDwnld-EXCL')
     'CA005-GLB-RegDevSecInfo-AnyOS-AnyCli-AnyLoc-ReqTAPorMFA'      = @('CA005-GLB-DeviceReg-AnyOS-AnyCli-AnyLoc-ReqMFA')
     'CA005-GLB-RegDevSecInfo-AnyOS-AnyCli-AnyLoc-ReqTAPorMFA-EXCL' = @('CA005-GLB-DeviceReg-AnyOS-AnyCli-AnyLoc-ReqMFA-EXCL')
-    'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqPhishResMFA'      = @('CA501-IDP-AllApps-AnyOS-AnyCli-SignInRiskMed-ReqPhishResMFA', 'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRiskMed-ReqPhishMFA')
-    'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqPhishResMFA-EXCL' = @('CA501-IDP-AllApps-AnyOS-AnyCli-SignInRiskMed-ReqPhishResMFA-EXCL', 'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRiskMed-ReqPhishMFA-EXCL')
+    'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqMFA'      = @('CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqPhishResMFA', 'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRiskMed-ReqPhishResMFA', 'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRiskMed-ReqPhishMFA')
+    'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqMFA-EXCL' = @('CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqPhishResMFA-EXCL', 'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRiskMed-ReqPhishResMFA-EXCL', 'CA501-IDP-AllApps-AnyOS-AnyCli-SignInRiskMed-ReqPhishMFA-EXCL')
     'CA502-IDP-AllApps-AnyOS-AnyCli-UserRisk-ReqRiskRemed'      = @('CA502-IDP-AllApps-AnyOS-AnyCli-UserRiskMed-ReqRiskRemed')
     'CA502-IDP-AllApps-AnyOS-AnyCli-UserRisk-ReqRiskRemed-EXCL' = @('CA502-IDP-AllApps-AnyOS-AnyCli-UserRiskMed-ReqRiskRemed-EXCL')
     'CA103-ADM-AllApps-AnyOS-AnyCli-AnyLoc-ReqPhishResMFA' = @('CA103-ADM-AllApps-AnyOS-AnyCli-AnyLoc-ReqPhishMFA')
@@ -110,12 +110,13 @@ $script:PreviousDisplayNames = @{
     'CA004-GLB-AllApps-AnyOS-AnyCli-DevCodeAuthTransf-Block-EXCL'  = @('CA004-GLB-AllApps-AnyOS-AnyCli-DevCodeAuthXfer-Block-EXCL', 'CA004-GLB-AllApps-AnyOS-AnyCli-AuthFlows-Block-EXCL', 'CA004-GLB-AllApps-AnyOS-AnyCli-DeviceCode-Block-EXCL')
     'CA203-USR-AllApps-AnyOS-AnyCli-AnyLoc-ReqPwdlessMFA'      = @('CA203-USR-AllApps-AnyOS-AnyCli-AnyLoc-ReqPhishMFA')
     'CA203-USR-AllApps-AnyOS-AnyCli-AnyLoc-ReqPwdlessMFA-EXCL' = @('CA203-USR-AllApps-AnyOS-AnyCli-AnyLoc-ReqPhishMFA-EXCL')
-    'CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect'         = @('CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect-AppCtrl')
-    'CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect-EXCL'    = @('CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect-AppCtrl-EXCL')
-    'CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr'         = @('CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr-AppCtrl')
-    'CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr-EXCL'    = @('CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr-AppCtrl-EXCL', 'CA215-USR-O365-macOS-Browser-AnyLoc-AppEnfRestr-EXCL')
-    'CA216-USR-M365-WinMac-Desktop-AnyLoc-ReqTokenProt'        = @('CA216-USR-M365-Win-Desktop-AnyLoc-ReqTokenProt')
-    'CA216-USR-M365-WinMac-Desktop-AnyLoc-ReqTokenProt-EXCL'   = @('CA216-USR-M365-Win-Desktop-AnyLoc-ReqTokenProt-EXCL')
+    'CA212-USR-O365-Win-Browser-BYOD-AppEnfRestrict'           = @('CA212-USR-O365-Win-Browser-BYOD-AppEnfRestr', 'CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect', 'CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect-AppCtrl')
+    'CA212-USR-O365-Win-Browser-BYOD-AppEnfRestrict-EXCL'      = @('CA212-USR-O365-Win-Browser-BYOD-AppEnfRestr-EXCL', 'CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect-EXCL', 'CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect-AppCtrl-EXCL')
+    'CA215-USR-O365-macOS-Browser-BYOD-AppEnfRestrict'            = @('CA215-USR-O365-macOS-Browser-BYOD-AppEnfRestr', 'CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr', 'CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr-AppCtrl')
+    'CA215-USR-O365-macOS-Browser-BYOD-AppEnfRestrict-EXCL'       = @('CA215-USR-O365-macOS-Browser-BYOD-AppEnfRestr-EXCL', 'CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr-EXCL', 'CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr-AppCtrl-EXCL', 'CA215-USR-O365-macOS-Browser-AnyLoc-AppEnfRestr-EXCL')
+    # CA216 covers Windows only again; macOS token protection is CA218. v1.5.0 deployments hold the combined WinMac name.
+    'CA216-USR-M365-Win-Desktop-AnyLoc-ReqTokenProt'        = @('CA216-USR-M365-WinMac-Desktop-AnyLoc-ReqTokenProt')
+    'CA216-USR-M365-Win-Desktop-AnyLoc-ReqTokenProt-EXCL'   = @('CA216-USR-M365-WinMac-Desktop-AnyLoc-ReqTokenProt-EXCL')
     'CA217-USR-IntuEnrl-AnyOS-AnyCli-AnyLoc-ReqMFA-Always'      = @('CA217-USR-IntuEnrollmt-AnyOS-AnyCli-AnyLoc-ReqMFA-ReqSignInAlwys','CA217-USR-IntuneEnrollmt-AnyOS-AnyCli-AnyLoc-ReqMFA-ReqSignInAlwys')
     'CA217-USR-IntuEnrl-AnyOS-AnyCli-AnyLoc-ReqMFA-Always-EXCL' = @('CA217-USR-IntuEnrollmt-AnyOS-AnyCli-AnyLoc-ReqMFA-ReqSignInAlwys-EXCL','CA217-USR-IntuneEnrollmt-AnyOS-AnyCli-AnyLoc-ReqMFA-ReqSignInAlwys-EXCL')
     # The old CA302 location block is now CA301. The old CA301 (MFA) is retired (see $script:RetiredPolicyNames).
@@ -137,7 +138,6 @@ $script:RetiredPolicyNames = @(
     'CA105-ADM-AllApps-AnyOS-AnyCli-AnyLoc-ContAccEval',
     'CA202-USR-AllApps-AnyOS-ModernCli-UntrustLoc-ReqPwdlessMFA',
     'CA206-USR-AllApps-AnyOS-AnyCli-AnyLoc-ContAccEval',
-    'CA218-USR-M365-macOS-Desktop-AnyLoc-ReqTokenProt',
     'CA301-SVC-IntSvcAcc-AllApps-AnyOS-AnyCli-AnyLoc-ReqMFA',
     'CA303-SVC-IntSvcAcc-AllApps-AnyOS-AnyCli-AnyLoc-ContAccEval',
     'CA406-GST-AllApps-AnyOS-ModernCli-AnyLoc-ContAccEval'

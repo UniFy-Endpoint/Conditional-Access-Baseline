@@ -1,15 +1,15 @@
 # Conditional Access Baseline - Policy Configuration Reference
 
-Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
+Baseline **v1.5.0**. Reflects the repository JSON as of **December 2, 2026**.
 
 | Metric | Value |
 | :--- | :--- |
-| Core policies (Microsoft 365 Business Premium / Entra ID P1) | 29 |
+| Core policies (Microsoft 365 Business Premium / Entra ID P1) | 31 |
 | Add-on policies (13 extra licences + optional CA211 Linux) | 14 |
-| Security groups | 39 |
+| Security groups | 41 |
 | Administrator role standard | 40 roles (35 Microsoft privileged + Exchange, SharePoint, Teams, Billing, Groups Administrator) |
 
-## Core pack: 29 policies (Microsoft 365 Business Premium)
+## Core pack: 31 policies (Microsoft 365 Business Premium)
 
 ### Essential (10): low user impact, deploy first
 
@@ -20,19 +20,19 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | CA003 | `CA003-GLB-AllApps-AnyOS-LegacyAuth-AnyLoc-Block` | Block legacy authentication protocols | Report-only |
 | CA004 | `CA004-GLB-AllApps-AnyOS-AnyCli-DevCodeAuthTransf-Block` | Block device code flow and authentication transfer | Report-only |
 | CA005 | `CA005-GLB-RegDevSecInfo-AnyOS-AnyCli-AnyLoc-ReqTAPorMFA` | Require strong authentication (Temporary Access Pass strength) to register or join devices and to register security information | Off until agreed |
+| CA009 | `CA009-GLB-AllApps-AnyOS-AnyCli-AnyLoc-ContAccEval` | Continuous access evaluation (strict location) for users and administrators | Off until agreed |
 | CA101 | `CA101-ADM-AllApps-AnyOS-AnyCli-AnyLoc-ReqMFA` | Require MFA for administrators | Report-only |
 | CA201 | `CA201-USR-AllApps-AnyOS-AnyCli-AnyLoc-ReqMFA` | Require MFA for all members (guests are covered by CA301) | Report-only |
 | CA204 | `CA204-USR-AdminCenters-AnyOS-AnyCli-AnyLoc-Block` | Block admin portals for non-administrator users and guests (service provider users excluded) | Report-only |
 | CA301 | `CA301-GST-AllApps-AnyOS-AnyCli-AnyLoc-ReqMFA` | Require MFA for guests and external users | Report-only |
 | CA401 | `CA401-SVC-IntSvcAcc-AllApps-AnyOS-AnyCli-UntrustLoc-Block` | Restrict interactive service accounts to allowed countries | Off until agreed |
 
-### Hardening (19): agree with the customer before enabling
+### Hardening (21): agree with the customer before enabling
 
 | ID | Policy | What it does | Recommended first step |
 | :--- | :--- | :--- | :--- |
-| CA009 | `CA009-GLB-AllApps-AnyOS-AnyCli-AnyLoc-ContAccEval` | Continuous access evaluation (strict location) for users and administrators | Off until agreed |
 | CA103 | `CA103-ADM-AllApps-AnyOS-AnyCli-AnyLoc-ReqPhishResMFA` | Require phishing-resistant MFA for administrators | Off until agreed |
-| CA104 | `CA104-ADM-AllApps-AnyOS-AnyCli-AnyLoc-SignInFrqPersistSess` | Administrator sign-in frequency 12 hours, no persistent browser | Off until agreed |
+| CA104 | `CA104-ADM-AllApps-AnyOS-AnyCli-AnyLoc-SignInFrqPersistSess` | Administrator sign-in frequency 8 hours, no persistent browser | Off until agreed |
 | CA106 | `CA106-ADM-AllApps-AnyOS-AnyCli-AnyLoc-ReqComplOrHybrid` | Require compliant or hybrid-joined device for administrators | Off until agreed |
 | CA203 | `CA203-USR-AllApps-AnyOS-AnyCli-AnyLoc-ReqPwdlessMFA` | Require passwordless MFA for users (raise to phishing-resistant when ready) | Off until agreed |
 | CA205 | `CA205-USR-AllApps-AnyOS-Browser-AnyLoc-SignInFrqPersistSess` | Sign-in frequency 12 hours, no persistent browser on unmanaged browsers | Off until agreed |
@@ -40,15 +40,17 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | CA208 | `CA208-USR-AllApps-macOS-Desktop-AnyLoc-ReqCompliant` | Require compliant macOS device | Off until agreed |
 | CA209 | `CA209-USR-AllApps-iOS-AnyCli-AnyLoc-ReqCompliant` | Require compliant iOS device | Off until agreed |
 | CA210 | `CA210-USR-AllApps-Android-AnyCli-AnyLoc-ReqCompliant` | Require compliant Android device | Off until agreed |
-| CA212 | `CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect` | Require app protection for browsers on unmanaged Windows devices | Off until agreed |
+| CA212 | `CA212-USR-O365-Win-Browser-BYOD-AppEnfRestrict` | Application-enforced restrictions for browsers on unmanaged Windows devices | Off until agreed |
 | CA213 | `CA213-USR-AllApps-Android-AnyCli-BYOD-ReqAppProtect` | Require app protection for Android on personal devices | Off until agreed |
 | CA214 | `CA214-USR-AllApps-iOS-AnyCli-BYOD-ReqAppProtect` | Require app protection for iOS on personal devices | Off until agreed |
-| CA215 | `CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr` | Application-enforced restrictions for browsers on unmanaged macOS | Off until agreed |
-| CA216 | `CA216-USR-M365-WinMac-Desktop-AnyLoc-ReqTokenProt` | Token protection for Windows and macOS desktop apps | Off until agreed |
+| CA215 | `CA215-USR-O365-macOS-Browser-BYOD-AppEnfRestrict` | Application-enforced restrictions for browsers on unmanaged macOS | Off until agreed |
+| CA216 | `CA216-USR-M365-Win-Desktop-AnyLoc-ReqTokenProt` | Token protection for Windows desktop apps | Off until agreed |
 | CA217 | `CA217-USR-IntuEnrl-AnyOS-AnyCli-AnyLoc-ReqMFA-Always` | Require MFA every time for Intune enrollment | Off until agreed |
+| CA218 | `CA218-USR-M365-macOS-Desktop-AnyLoc-ReqTokenProt` | Token protection for macOS desktop apps | Off until agreed |
 | CA302 | `CA302-GST-AllowedApps-AnyOS-ModernCli-AnyLoc-Block` | Block guests from all apps except the allowed list | Report-only |
 | CA303 | `CA303-GST-AllApps-AnyOS-AnyCli-AnyLoc-SignInFrqPersistSess` | Guest sign-in frequency 4 hours, no persistent browser | Off until agreed |
-| CA304 | `CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr` | Application-enforced restrictions for guests in the browser | Off until agreed |
+| CA304 | `CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestrict` | Application-enforced restrictions for guests in the browser | Off until agreed |
+| CA402 | `CA402-SVC-DirSync-AllApps-AnyOS-AnyCli-UntrustLoc-Block` | Block the directory sync account outside trusted locations | Off until agreed |
 
 ## Add-on pack: 14 policies (extra licence required, except CA211)
 
@@ -56,7 +58,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | :--- | :--- | :--- | :--- |
 | CA211 | `CA211-USR-AllApps-Linux-AnyCli-AnyLoc-ReqCompliant` | Require compliant Linux device (Microsoft Edge) for users exempted from CA002 | Intune (no extra licence) |
 | CA219 | `CA219-USR-O365-AnyOS-Browser-BYOD-AppCtrl-BlockDownloads` | Block downloads on unmanaged browsers (Defender for Cloud Apps) | Defender for Cloud Apps |
-| CA501 | `CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqPhishResMFA` | Phishing-resistant MFA on medium and high sign-in risk | Entra ID P2 |
+| CA501 | `CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqMFA` | MFA (built-in strength) on medium and high sign-in risk | Entra ID P2 |
 | CA502 | `CA502-IDP-AllApps-AnyOS-AnyCli-UserRisk-ReqRiskRemed` | Risk remediation and passwordless MFA on medium and high user risk | Entra ID P2 |
 | CA503 | `CA503-IDP-AllApps-AnyOS-AnyCli-InsiderRiskElevated-Block` | Block elevated insider risk | Entra ID P2 + Purview Insider Risk |
 | CA601 | `CA601-AGT-AllAgtId-AllApps-AnyOS-AnyCli-Block` | Block agent identities that are not approved | Agent 365 / M365 E7 |
@@ -133,6 +135,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA004-GLB-AllApps-AnyOS-AnyCli-DevCodeAuthTransf-Block-EXCL |
 | Excluded directory roles | None |
 | Resources | All resources |
+| Excluded resources | Device Registration Service |
 | Platforms | all |
 | Client apps | all |
 | Grant | block |
@@ -216,7 +219,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Platforms | all |
 | Client apps | all |
 | Grant | None |
-| Session | Sign-in frequency: 12 hours; Persistent browser: never |
+| Session | Sign-in frequency: 8 hours; Persistent browser: never |
 
 ### CA106-ADM-AllApps-AnyOS-AnyCli-AnyLoc-ReqComplOrHybrid
 
@@ -229,6 +232,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA106-ADM-AllApps-AnyOS-AnyCli-AnyLoc-ReqComplOrHybrid-EXCL, CA000-GLB-ADM-ServiceProvider-Admins-EXCL |
 | Excluded directory roles | None |
 | Resources | All resources |
+| Devices | Excluded by filter: Entra-joined Azure Virtual Desktop session hosts |
 | Platforms | all |
 | Client apps | all |
 | Grant | compliantDevice OR domainJoinedDevice |
@@ -310,7 +314,8 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA207-USR-AllApps-Win-Desktop-AnyLoc-ReqCompliant-EXCL |
 | Excluded directory roles | 40 admin roles (standard list) + Directory Synchronization Accounts |
 | Resources | All resources |
-| Excluded resources | Microsoft Intune Enrollment, Microsoft Intune, Microsoft App Access Panel, Windows Store for Business, Windows Cloud Login, Microsoft Activity Feed Service, Microsoft Rights Management Services |
+| Excluded resources | Microsoft Intune Enrollment, Microsoft Intune, Microsoft App Access Panel, Windows Store for Business, Windows Cloud Login, Microsoft Activity Feed Service, Microsoft Rights Management Services, Edge Sync |
+| Devices | Excluded by filter: Entra-joined Azure Virtual Desktop session hosts |
 | Platforms | windows |
 | Client apps | mobileAppsAndDesktopClients |
 | Grant | compliantDevice OR domainJoinedDevice |
@@ -327,7 +332,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA208-USR-AllApps-macOS-Desktop-AnyLoc-ReqCompliant-EXCL |
 | Excluded directory roles | 40 admin roles (standard list) + Directory Synchronization Accounts |
 | Resources | All resources |
-| Excluded resources | Microsoft Intune Enrollment, Microsoft Intune, Windows Cloud Login, Microsoft Activity Feed Service, Microsoft Rights Management Services |
+| Excluded resources | Microsoft Intune Enrollment, Microsoft Intune, Microsoft App Access Panel, Windows Cloud Login, Microsoft Activity Feed Service, Microsoft Rights Management Services, Edge Sync |
 | Platforms | macOS |
 | Client apps | mobileAppsAndDesktopClients |
 | Grant | compliantDevice |
@@ -369,7 +374,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Grant | compliantDevice |
 | Session | None |
 
-### CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect
+### CA212-USR-O365-Win-Browser-BYOD-AppEnfRestrict
 
 | Property | Configuration |
 | :--- | :--- |
@@ -377,14 +382,14 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Deployed state | Off |
 | Licence | Entra ID P1 (Business Premium) |
 | Include | All |
-| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect-EXCL |
+| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA212-USR-O365-Win-Browser-BYOD-AppEnfRestrict-EXCL |
 | Excluded directory roles | 40 admin roles (standard list) |
 | Resources | Office 365 (app group) |
 | Platforms | windows |
 | Client apps | browser |
 | Device filter | include: device.mdmAppId -ne "0000000a-0000-0000-c000-000000000000" -and device.isCompliant -ne True |
-| Grant | compliantApplication |
-| Session | None |
+| Grant | None |
+| Session | App-enforced restrictions |
 
 ### CA213-USR-AllApps-Android-AnyCli-BYOD-ReqAppProtect
 
@@ -422,7 +427,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Grant | compliantApplication |
 | Session | None |
 
-### CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr
+### CA215-USR-O365-macOS-Browser-BYOD-AppEnfRestrict
 
 | Property | Configuration |
 | :--- | :--- |
@@ -430,16 +435,16 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Deployed state | Off |
 | Licence | Entra ID P1 (Business Premium) |
 | Include | All |
-| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA215-USR-AllApps-macOS-Browser-BYOD-AppEnfRestr-EXCL |
+| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA215-USR-O365-macOS-Browser-BYOD-AppEnfRestrict-EXCL |
 | Excluded directory roles | 40 admin roles (standard list) |
-| Resources | All resources |
+| Resources | Office 365 |
 | Platforms | macOS |
 | Client apps | browser |
 | Device filter | include: device.mdmAppId -ne "0000000a-0000-0000-c000-000000000000" -and device.isCompliant -ne True |
 | Grant | None |
 | Session | App-enforced restrictions |
 
-### CA216-USR-M365-WinMac-Desktop-AnyLoc-ReqTokenProt
+### CA216-USR-M365-Win-Desktop-AnyLoc-ReqTokenProt
 
 | Property | Configuration |
 | :--- | :--- |
@@ -447,10 +452,11 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Deployed state | Off |
 | Licence | Entra ID P1 (Business Premium) |
 | Include | All |
-| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA216-USR-M365-WinMac-Desktop-AnyLoc-ReqTokenProt-EXCL, CA000-GLB-ADM-ServiceProvider-Admins-EXCL |
+| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA216-USR-M365-Win-Desktop-AnyLoc-ReqTokenProt-EXCL, CA000-GLB-ADM-ServiceProvider-Admins-EXCL |
 | Excluded directory roles | None |
-| Resources | Office 365 Exchange Online, Office 365 SharePoint Online, Microsoft Teams Services |
-| Platforms | windows,macOS |
+| Resources | Office 365 Exchange Online, Office 365 SharePoint Online, Microsoft Teams Services, Azure Virtual Desktop, Windows 365, Windows Cloud Login |
+| Devices | Excluded by filter: Entra-joined Cloud PCs, Azure Virtual Desktop session hosts, Power Automate hosted machines, Azure VMs with Entra sign-in |
+| Platforms | windows |
 | Client apps | mobileAppsAndDesktopClients |
 | Grant | None |
 | Session | Token protection |
@@ -470,6 +476,22 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Client apps | all |
 | Grant | mfa |
 | Session | Sign-in frequency: every time |
+
+### CA218-USR-M365-macOS-Desktop-AnyLoc-ReqTokenProt
+
+| Property | Configuration |
+| :--- | :--- |
+| Pack | Hardening |
+| Deployed state | Off |
+| Licence | Entra ID P1 (Business Premium) |
+| Include | All |
+| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA218-USR-M365-macOS-Desktop-AnyLoc-ReqTokenProt-EXCL, CA000-GLB-ADM-ServiceProvider-Admins-EXCL |
+| Excluded directory roles | None |
+| Resources | Office 365 Exchange Online, Office 365 SharePoint Online, Microsoft Teams Services |
+| Platforms | macOS |
+| Client apps | mobileAppsAndDesktopClients |
+| Grant | None |
+| Session | Token protection |
 
 ### CA211-USR-AllApps-Linux-AnyCli-AnyLoc-ReqCompliant
 
@@ -555,7 +577,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Grant | None |
 | Session | Sign-in frequency: 4 hours; Persistent browser: never |
 
-### CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr
+### CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestrict
 
 | Property | Configuration |
 | :--- | :--- |
@@ -563,7 +585,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Deployed state | Off |
 | Licence | Entra ID P1 (Business Premium) |
 | Include | Guests/external |
-| Exclude groups | CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestr-EXCL |
+| Exclude groups | CA304-GST-O365-AnyOS-Browser-AnyLoc-AppEnfRestrict-EXCL |
 | Excluded directory roles | None |
 | Resources | Office 365 (app group) |
 | Platforms | all |
@@ -588,7 +610,24 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Grant | block |
 | Session | None |
 
-### CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqPhishResMFA
+
+### CA402-SVC-DirSync-AllApps-AnyOS-AnyCli-UntrustLoc-Block
+
+| Property | Configuration |
+| :--- | :--- |
+| Pack | Hardening |
+| Deployed state | Off |
+| Licence | Entra ID P1 (Business Premium) |
+| Include | Directory role: Directory Synchronization Accounts |
+| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA402-SVC-DirSync-AllApps-AnyOS-AnyCli-UntrustLoc-Block-EXCL |
+| Excluded directory roles | None |
+| Resources | All resources |
+| Platforms |  |
+| Client apps | all |
+| Locations | incl: Any location; excl: All trusted locations |
+| Grant | block |
+
+### CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqMFA
 
 | Property | Configuration |
 | :--- | :--- |
@@ -596,13 +635,14 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Deployed state | Off |
 | Licence | Entra ID P2 |
 | Include | All |
-| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqPhishResMFA-EXCL |
+| Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA501-IDP-AllApps-AnyOS-AnyCli-SignInRisk-ReqMFA-EXCL |
 | Excluded directory roles | Directory Synchronization Accounts |
 | Resources | All resources |
+| Excluded resources | Azure Virtual Desktop |
 | Platforms |  |
 | Client apps | all |
 | Risk | signin:medium,high |
-| Grant | Auth strength: Phishing-resistant MFA |
+| Grant | Auth strength: Multifactor authentication |
 | Session | Sign-in frequency: every time |
 
 ### CA502-IDP-AllApps-AnyOS-AnyCli-UserRisk-ReqRiskRemed
@@ -616,6 +656,7 @@ Baseline **v1.5.0**. Generated from the repository JSON on **October 25, 2026**.
 | Exclude groups | CA000-GLB-BGA-EmergencyAccess-Admins-EXCL, CA502-IDP-AllApps-AnyOS-AnyCli-UserRisk-ReqRiskRemed-EXCL |
 | Excluded directory roles | Directory Synchronization Accounts |
 | Resources | All resources |
+| Excluded resources | Azure Virtual Desktop |
 | Platforms |  |
 | Client apps | all |
 | Risk | user:medium,high |

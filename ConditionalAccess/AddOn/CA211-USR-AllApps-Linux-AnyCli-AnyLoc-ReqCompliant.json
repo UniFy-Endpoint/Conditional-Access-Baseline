@@ -129,18 +129,7 @@
       "excludePlatforms@odata.type": "#Collection(microsoft.graph.conditionalAccessDevicePlatform)",
       "excludePlatforms": []
     },
-    "devices": {
-      "@odata.type": "#microsoft.graph.conditionalAccessDevices",
-      "includeDeviceStates@odata.type": "#Collection(String)",
-      "includeDeviceStates": [],
-      "excludeDeviceStates@odata.type": "#Collection(String)",
-      "excludeDeviceStates": [],
-      "includeDevices@odata.type": "#Collection(String)",
-      "includeDevices": [],
-      "excludeDevices@odata.type": "#Collection(String)",
-      "excludeDevices": [],
-      "deviceFilter": null
-    }
+    "devices": null
   },
   "grantControls": {
     "@odata.type": "#microsoft.graph.conditionalAccessGrantControls",

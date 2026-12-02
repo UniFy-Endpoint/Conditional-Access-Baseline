@@ -41,7 +41,9 @@
         "All"
       ],
       "excludeApplications@odata.type": "#Collection(String)",
-      "excludeApplications": [],
+      "excludeApplications": [
+        "9cdead84-a844-4324-93f2-b2e6bb768d07"
+      ],
       "includeUserActions@odata.type": "#Collection(String)",
       "includeUserActions": [],
       "includeAuthenticationContextClassReferences@odata.type": "#Collection(String)",

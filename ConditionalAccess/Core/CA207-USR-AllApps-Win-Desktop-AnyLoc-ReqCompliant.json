@@ -44,7 +44,8 @@
         "45a330b1-b1ec-4cc1-9161-9f03992aa49f",
         "270efc09-cd0d-444b-a71f-39af4910ec45",
         "d32c68ad-72d2-4acb-a0c7-46bb2cf93873",
-        "00000012-0000-0000-c000-000000000000"
+        "00000012-0000-0000-c000-000000000000",
+        "a4f2693f-129c-4b96-982b-2c364b8314d7"
       ],
       "includeUserActions@odata.type": "#Collection(String)",
       "includeUserActions": [],
@@ -134,7 +135,23 @@
       "excludePlatforms@odata.type": "#Collection(microsoft.graph.conditionalAccessDevicePlatform)",
       "excludePlatforms": []
     },
-    "devices": null
+    "devices": {
+      "@odata.type": "#microsoft.graph.conditionalAccessDevices",
+      "includeDeviceStates@odata.type": "#Collection(String)",
+      "includeDeviceStates": [],
+      "excludeDeviceStates@odata.type": "#Collection(String)",
+      "excludeDeviceStates": [],
+      "includeDevices@odata.type": "#Collection(String)",
+      "includeDevices": [],
+      "excludeDevices@odata.type": "#Collection(String)",
+      "excludeDevices": [],
+      "deviceFilter": {
+        "@odata.type": "#microsoft.graph.conditionalAccessFilter",
+        "mode@odata.type": "#microsoft.graph.filterMode",
+        "mode": "exclude",
+        "rule": "device.systemLabels -contains \"AzureVirtualDesktop\" -and device.trustType -eq \"AzureAD\""
+      }
+    }
   },
   "grantControls": {
     "@odata.type": "#microsoft.graph.conditionalAccessGrantControls",

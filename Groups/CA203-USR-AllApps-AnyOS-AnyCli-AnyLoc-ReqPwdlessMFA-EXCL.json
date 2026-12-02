@@ -5,7 +5,7 @@
   "createdDateTime": "%CreatedDateTime%",
   "createdByAppId": "14d82eec-204b-4c2f-b7e8-296a70dab67e",
   "organizationId": "%OrganizationId%",
-  "description": "Exclusion group for Conditional Access policy 'CA203-USR-AllApps-AnyOS-AnyCli-AnyLoc-ReqPhishMFA'. Review membership before enabling the policy.",
+  "description": "Exclusion group for Conditional Access policy 'CA203-USR-AllApps-AnyOS-AnyCli-AnyLoc-ReqPwdlessMFA'. Review membership before enabling the policy.",
   "displayName": "CA203-USR-AllApps-AnyOS-AnyCli-AnyLoc-ReqPwdlessMFA-EXCL",
   "expirationDateTime": null,
   "groupTypes": [],

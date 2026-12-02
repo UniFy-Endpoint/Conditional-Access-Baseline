@@ -5,7 +5,7 @@
   "@odata.editLink": "identity/conditionalAccess/policies('74546ca7-1a58-425a-866b-8804b04bb7c7')",
   "id": "74546ca7-1a58-425a-866b-8804b04bb7c7",
   "templateId": null,
-  "displayName": "CA212-USR-AllApps-Win-Browser-BYOD-ReqAppProtect",
+  "displayName": "CA212-USR-O365-Win-Browser-BYOD-AppEnfRestrict",
   "createdDateTime@odata.type": "#DateTimeOffset",
   "createdDateTime": "2025-11-27T17:04:47.1542038Z",
   "modifiedDateTime@odata.type": "#DateTimeOffset",
@@ -142,26 +142,14 @@
       }
     }
   },
-  "grantControls": {
-    "@odata.type": "#microsoft.graph.conditionalAccessGrantControls",
-    "operator": "OR",
-    "builtInControls@odata.type": "#Collection(microsoft.graph.conditionalAccessGrantControl)",
-    "builtInControls": [
-      "compliantApplication"
-    ],
-    "customAuthenticationFactors@odata.type": "#Collection(String)",
-    "customAuthenticationFactors": [],
-    "termsOfUse@odata.type": "#Collection(String)",
-    "termsOfUse": [],
-    "authenticationStrength@odata.context": "https://graph.microsoft.com/beta/$metadata#identity/conditionalAccess/policies('74546ca7-1a58-425a-866b-8804b04bb7c7')/grantControls/authenticationStrength/$entity",
-    "authenticationStrength@odata.associationLink": "https://graph.microsoft.com/beta/identity/conditionalAccess/policies('74546ca7-1a58-425a-866b-8804b04bb7c7')/grantControls/authenticationStrength/$ref",
-    "authenticationStrength@odata.navigationLink": "https://graph.microsoft.com/beta/identity/conditionalAccess/policies('74546ca7-1a58-425a-866b-8804b04bb7c7')/grantControls/authenticationStrength",
-    "authenticationStrength": null
-  },
+  "grantControls": null,
   "sessionControls": {
     "@odata.type": "#microsoft.graph.conditionalAccessSessionControls",
     "disableResilienceDefaults": null,
-    "applicationEnforcedRestrictions": null,
+    "applicationEnforcedRestrictions": {
+      "@odata.type": "#microsoft.graph.applicationEnforcedRestrictionsSessionControl",
+      "isEnabled": true
+    },
     "signInFrequency": null,
     "persistentBrowser": null,
     "continuousAccessEvaluation": null,

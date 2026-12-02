@@ -132,7 +132,7 @@
     "blockSensitiveActions": null,
     "signInFrequency": {
       "@odata.type": "#microsoft.graph.signInFrequencySessionControl",
-      "value": 12,
+      "value": 8,
       "type@odata.type": "#microsoft.graph.signinFrequencyType",
       "type": "hours",
       "authenticationType@odata.type": "#microsoft.graph.signInFrequencyAuthenticationType",
